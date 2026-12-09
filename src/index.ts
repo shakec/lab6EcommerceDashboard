@@ -1,4 +1,4 @@
-import { fetchProductCatalog, fetchingProductReviews, fetchSalesReport} from "src/apiSimulator.ts"
+import { fetchProductCatalog, fetchingProductReviews, fetchSalesReport} from "./apiSimulator.js"
 
 
 function dataPull() {
@@ -10,11 +10,11 @@ function dataPull() {
             console.log("Your products ", products)
 
             // grab reviews for each product, using promise.all
-            const productReviews = products.map((product) => fetchingProductReviews(product.id)
+            const productReviews = products.map((products) => fetchingProductReviews(products.id)
             .then((reviews) => {
-                console.log(`Review for product ${product.id}:`, reviews)
+                console.log(`Review for product ${products.id}:`, reviews)
             })
-            .catch((error) => {
+            .catch((error: Error) => {
                 console.error("Sorry, no reviews here!", error.message)
             })
         )

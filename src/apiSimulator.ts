@@ -37,16 +37,15 @@ export const fetchProductCatalog = (): Promise<{ id: number; name: string; price
 export const fetchingProductReviews = (productId: number): Promise<{ productId: number }[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            if ( productId === 1) {
-                resolve([
-                    {productId: 1},
-                    {productId: 2},
-                    {productId: 3},
-                    {productId: 4},
-                    {productId: 5}
-                ])
+            if (productId === 1) {
+                resolve({
+                    productId: 1,
+                    name: "XR Ultra Glasses",
+                    price: 599,
+                    quantity: 10,
+                })
             } else {
-                reject(new Error(`Failed to fetch reviews for product ID: ${productId}`))
+                reject(new Error(`Failed to get reviews for product ID: ${productId}`))
             }
         }, 1500);
     })
