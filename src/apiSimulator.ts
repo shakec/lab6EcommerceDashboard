@@ -14,6 +14,7 @@ interface ProductReviews {
     productId: number,
 }
 
+// grab products list
 export const fetchProductCatalog = (): Promise<{ id: number; name: string; price: number }[]> => {
     return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -32,7 +33,8 @@ export const fetchProductCatalog = (): Promise<{ id: number; name: string; price
     });
 };
 
-export const fetchingProductReviews = (): Promise<{ productId: number }[]> => {
+// grab product reviews
+export const fetchingProductReviews = (productId: number): Promise<{ productId: number }[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if ( productId === 1) {
@@ -47,5 +49,29 @@ export const fetchingProductReviews = (): Promise<{ productId: number }[]> => {
                 reject(new Error(`Failed to fetch reviews for product ID: ${productId}`))
             }
         }, 1500);
+    })
+};
+
+// grab sales report
+export const fetchSalesReport = (): Promise<{
+    totalSales: number, 
+    unitsSold: number, 
+    averagePrice: number,
+}> => {
+    return new Promise((resolve, reject) => {
+        console.log("Pulling your sales report...")
+
+        setTimeout(() => {
+            if (Math.random() < 0.8) {
+                resolve({
+                    totalSales: 600, 
+                    unitsSold: 20, 
+                    averagePrice: 30
+                })
+            } else {
+                reject("Failed to fetch sales report.")
+            }
+
+        }, 1000)
     })
 }
